@@ -1,0 +1,46 @@
+Überarbeitung der Datenbank-Integration in STR-WISE (Dezember 2026)
+====================================================================
+
+Was nicht funktioniert hat
+--------------------------
+1. Database3.html (Datenbank-Seite) zeigte nur "The database could not be loaded":
+   app.js lädt data/index.json und data/genera/*.json – den Ordner data/ gibt es in diesem
+   Repository aber nicht (er liegt nur auf noahclemens1500.github.io/CITES-STRs/).
+2. BrowseGenera.html suchte eine Datei genera-data.json, die es ebenfalls nicht gibt.
+3. Das Menü verlinkte "Database" auf eine leere Platzhalterseite (Database.html); die echte
+   Datenbank (Database3.html) war nur über den Menüpunkt "Database3" auf der Startseite erreichbar.
+   Der "Search"-Button der Startseite und die Usage-Seite führten auf die alte, separate Website.
+4. Darstellung: Das Spectral-Theme (assets/css/main.css) gestaltet alle button-, input-, select-,
+   checkbox-, table- und Überschriften-Elemente global um. Dadurch waren in der Datenbank u. a.
+   die Checkboxen der Filter unsichtbar, die Schieberegler ohne Spur, die Chromosomen-Buttons
+   übergroß, Überschriften/Zahlen dunkel auf dunklem Hintergrund und die Suchvorschläge unlesbar.
+   style.css enthielt zwei sich widersprechende Theme-Varianten übereinander.
+5. app.js war ein älterer Stand und passte nicht zum aktuellen Datenformat der Pipeline
+   (z. B. zeigte der Filter "Marker type" immer "Autosomal (0)").
+   Außerdem überschrieb app.js die globale Variable "$" von jQuery.
+
+Was geändert wurde
+------------------
+- Database.html ist jetzt die vollständige Datenbank-Seite (Suche, Filter, Tabelle,
+  Detailansicht, Download). Database3.html leitet nur noch auf Database.html weiter (alte Links
+  bleiben gültig).
+- Die Daten werden direkt von https://noahclemens1500.github.io/CITES-STRs/data/ geladen.
+  Neue Gattungen, die mit der Pipeline veröffentlicht werden ("bash website.sh publish"),
+  erscheinen dadurch automatisch auf STR-WISE – an diesem Repository muss nichts geändert werden.
+  Die Adresse steht an einer einzigen Stelle: assets/js/strdb-config.js.
+- assets/js/strdb.js = aktuelle app.js der Pipeline (identische Datei), läuft gekapselt und
+  stört jQuery/Spectral nicht mehr.
+- assets/css/strdb.css ersetzt style.css: gilt nur innerhalb von <div id="strdb"> und
+  neutralisiert dort gezielt die Spectral-Regeln; Farben im STR-WISE-Stil (Gold/Dunkelgrau).
+- BrowseGenera.html lädt dieselbe Datenquelle; ein Klick auf eine Gattung öffnet ihre Marker
+  in der Datenbank (Database.html#genus=<Gattung>). Gattungsfeld findet auch Artnamen.
+- Menüs auf allen Seiten einheitlich (Database3-Eintrag entfernt), Startseiten-Button "Search"
+  und Links auf der Usage-Seite zeigen auf Database.html bzw. Contact.html.
+- Entfernt: app.js und style.css im Hauptordner (ersetzt durch assets/js/strdb.js und
+  assets/css/strdb.css).
+
+Pflege
+------
+- Ändert sich website/app.js in der Pipeline, diese Datei nach assets/js/strdb.js kopieren.
+- Links direkt auf eine Gattung: Database.html#genus=Equus (Filter werden ebenfalls in der
+  Adresse gespeichert und können geteilt werden).

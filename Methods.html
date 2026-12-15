@@ -1,0 +1,113 @@
+<!DOCTYPE HTML>
+<!--
+	Spectral by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Methods</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="landing is-preload">
+
+		<!-- Page Wrapper -->
+			<div id="page-wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<h1 style="text-transform: none; color: #EFB13A;"><a href="index.html">STR-WISE</a></h1>
+						<nav id="nav">
+							<ul>
+								<li class="special" style="background-color: #EFB13A; color: #000000;">
+									<a href="#menu" class="menuToggle"><span>Menu</span></a>
+									<div id="menu" style="background-color: #EFB13A;">
+										<ul>
+											<li><a href="index.html">Home</a></li>
+											<li><a href="Usage.html">Usage</a></li>
+											<li><a href="Database.html">Database</a></li>
+											<li><a href="BrowseGenera.html">Browse Genera</a></li>
+											<li><a href="Methods.html">Methods</a></li>
+											<li><a href="Team.html">Team</a></li>
+											<li><a href="Contact.html">Contact</a></li>
+										</ul>
+									</div>
+								</li>
+							</ul>
+						</nav>
+					</header>
+				
+
+				<!-- Main -->
+					<article id="main">
+						<header>
+							<h2 style="color: #EFB13A;">Methods</h2>
+							<p></p>
+						</header>
+						<section class="wrapper style5" style="background-color: #2B343D">
+							<div class="inner">
+
+								<h3 style="color: #EFB13A;">Pipeline</h3>
+								<p style="color: #ffffff;"><strong style="color: #ffffff;">1. Genomes</strong> <br>
+									For each <a href="https://cites.org/eng/app/appendices.php">CITES</a>-listed genus with at least one genome assembly available in <a href="https://www.ncbi.nlm.nih.gov/datasets/genome/">NCBI</a>. Other usable assemblies from the same genus are used as comparison genomes.<br>
+									<br>
+									<strong style="color: #ffffff;">2. STR Detection</strong> <br>
+									<a href="https://doi.org/10.1093/bioinformatics/btx721">PERF</a> is used to identify tetranucleotide STRs with 7–30 repeat units. Loci are excluded if another STR occurs within the same amplicon.<br>
+									<br>
+									<strong style="color: #ffffff;">3. Primer Design</strong> <br>
+									<a href="https://doi.org/10.1093/nar/gks596">Primer3</a> designs primer pairs with an expected amplicon length of 100–500 bp.<br>
+									<br>
+									<strong style="color: #ffffff;">4. Comparison Across Genomes</strong> <br>
+									Amplicons are <a href="https://blast.ncbi.nlm.nih.gov/Blast.cgi">BLAST</a>-searched against other genomes within the genus to identify additional alleles and assess STR variability.<br>
+									<br>
+									<strong style="color: #ffffff;">5. Multiplexing </strong> <br>
+									Primer pairs are screened for potential off-target amplification products in the reference genome and the human genome. <a href="https://github.com/ssb22/PrimerPooler">PrimerPooler</a> is then used to assign markers to at least two multiplex pools while avoiding primer-dimer interactions.<br>
+									<br>
+									<strong style="color: #ffffff;">6. STR-WISE Database </strong> <br>
+									Loci are retained in the STR-WISE database regardless of linkage or amplicon overlap. STR-WISE therefore provides a pool of candidate markers from which users can select suitable combinations for their own panels.<br>
+									<br>
+									
+								<p style="text-align: center;">
+								
+									<h3 style="color: #EFB13A;">Need more details?</h3>
+								<p style="color: #ffffff;">For more information check out our publication about STR-WISE [LINK] <br>
+									<br>
+								</p>
+								
+								<h3 style="color: #EFB13A;">Can't find your genus in our database?</h3>
+								<p style="color: #ffffff;">We also analyse genomes of non-CITES-listed genera upon request. Contact us to suggest a genus or genome for inclusion in our STR analysis pipeline!<br>
+									<br>
+								</p>
+
+								<hr />
+
+							</div>
+						</section>
+					</article>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<ul class="icons">
+							<li><a href="Contact.html" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+						</ul>
+						<ul class="copyright">
+							<li>&copy; Annika Mozer - STR-WISE</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+						</ul>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>

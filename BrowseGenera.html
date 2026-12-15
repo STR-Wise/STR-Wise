@@ -1,0 +1,161 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <title>Browse Genera | STR-WISE</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+  <style>
+    :root { --str-gold:#EFB13A; --str-dark:#2B343D; }
+    body { background:#fff; }
+    #header { background:var(--str-dark); }
+    #header h1 a { color:var(--str-gold); text-transform:none; }
+    #main > header { background:var(--str-dark); padding:7em 1.5em 3.5em; }
+    #main > header h2 { color:var(--str-gold); text-transform:none; }
+    #main > header p { color:#fff; }
+    .browse-wrap { max-width:1400px; margin:0 auto; padding:3em 2em 4em; }
+    .intro { max-width:900px; margin:0 auto 2em; text-align:center; }
+    .intro p { color:#555; }
+    .filter-panel { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1em; margin:2em 0 1.25em; }
+    .filter-panel label { display:block; font-weight:700; color:var(--str-dark); margin-bottom:.4em; }
+    .filter-panel input { display:block; width:100%; height:3em; padding:0 1em; border:1px solid #cbd0d4; border-radius:4px; background:#fff; color:#333; -webkit-appearance:none; appearance:none; }
+    .filter-panel input:focus { outline:2px solid var(--str-gold); outline-offset:1px; }
+    .table-meta { display:flex; justify-content:space-between; align-items:center; gap:1em; flex-wrap:wrap; margin:1em 0; color:#59636c; }
+    .table-scroll { overflow-x:auto; border:1px solid #dfe3e6; border-radius:5px; }
+    table.genera-table { width:100%; min-width:900px; border-collapse:collapse; margin:0; }
+    .wrapper.style5 .genera-table th, .genera-table th { background:var(--str-dark); color:#fff; font-weight:700; padding:.9em .85em; white-space:nowrap; text-align:left; }
+    .genera-table td { padding:.85em; border-bottom:1px solid #e5e8ea; color:#38424a; vertical-align:middle; }
+    .genera-table tr:nth-child(even) td { background:#f7f8f9; }
+    .genera-table tbody tr:hover td { background:#fff5df; }
+    .genera-name { font-style:italic; font-weight:700; color:#25313a; }
+    .genera-name a { color:#25313a; border-bottom:1px dotted var(--str-gold); }
+    .genera-name a:hover { color:#79520b; }
+    .count { font-variant-numeric:tabular-nums; }
+    .cites-link { color:#79520b; font-weight:700; border-bottom:1px dotted var(--str-gold); }
+    .note { background:#f5f6f7; border-left:4px solid var(--str-gold); padding:1em 1.25em; margin:1.5em 0; color:#4b555d; }
+    .empty { text-align:center; padding:2em!important; color:#6b747b!important; }
+    .small-note { font-size:.85em; color:#68727a; }
+    @media(max-width:736px) { .browse-wrap{padding:2em 1em;} .filter-panel{grid-template-columns:1fr;gap:.5em;} #main > header{padding:6em 1em 2.5em;} }
+  </style>
+</head>
+<body class="is-preload">
+<div id="page-wrapper">
+  <header id="header">
+    <h1 style="text-transform:none;color:#EFB13A;"><a href="index.html">STR-WISE</a></h1>
+    <nav id="nav"><ul><li class="special" style="background-color:#EFB13A;color:#000;">
+      <a href="#menu" class="menuToggle"><span>Menu</span></a>
+      <div id="menu" style="background-color:#EFB13A;"><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Usage.html">Usage</a></li>
+        <li><a href="Database.html">Database</a></li>
+        <li><a href="BrowseGenera.html">Browse Genera</a></li>
+        <li><a href="Methods.html">Methods</a></li>
+        <li><a href="Team.html">Team</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul></div>
+    </li></ul></nav>
+  </header>
+  <article id="main">
+    <header>
+      <h2>Browse Genera</h2>
+      <p>Explore STR marker resources across wildlife genera</p>
+    </header>
+    <section class="wrapper style5">
+      <div class="browse-wrap">
+        <div class="intro">
+          <h3>Find a genus</h3>
+          <p>Search by genus, family or order. The list currently reflects the genera available in the STR-WISE database and will grow as the database is updated.</p>
+        </div>
+        <div class="filter-panel" role="search" aria-label="Filter genera">
+          <div><label for="genusSearch">Genus</label><input id="genusSearch" type="search" placeholder="Search genus..." /></div>
+          <div><label for="familySearch">Family</label><input id="familySearch" type="search" placeholder="Search family..." /></div>
+          <div><label for="orderSearch">Order</label><input id="orderSearch" type="search" placeholder="Search order..." /></div>
+        </div>
+        <div class="table-meta"><span id="resultCount" aria-live="polite">Loading genera…</span><button type="button" class="button small" id="clearFilters">Clear filters</button></div>
+        <div class="table-scroll">
+          <table class="genera-table">
+            <thead><tr>
+              <th>Genus</th><th>Class</th><th>Order</th><th>Family</th>
+              <th>Markers</th><th>Sex-linked</th><th>Genomes</th><th>CITES Appendix</th>
+            </tr></thead>
+            <tbody id="generaRows"><tr><td class="empty" colspan="8">Loading data…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="note">
+          <strong>About CITES listings:</strong> CITES Appendices are assigned to individual taxa, usually species, and a genus may contain species listed in different Appendices. The appendices shown are those of the species of the genus; the link in each row opens the official CITES Checklist, where the genus and its species listings can be checked.
+        </div>
+        <p class="small-note">Click a genus to open its STR markers in the <a href="Database.html">database</a>. “Markers” counts autosomal markers, “Sex-linked” the markers on sex chromosomes. “Genomes” is the number of NCBI genome assemblies of the genus used for the analysis (reference and comparison genomes).</p>
+      </div>
+    </section>
+  </article>
+  <footer id="footer">
+    <ul class="icons"><li><a href="Contact.html" class="icon solid fa-envelope"><span class="label">Email</span></a></li></ul>
+    <ul class="copyright"><li>&copy; Annika Mozer - STR-WISE</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li></ul>
+  </footer>
+</div>
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/jquery.scrollex.min.js"></script>
+<script src="assets/js/jquery.scrolly.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/strdb-config.js"></script>
+<script>
+(async function () {
+  // Data: index.json of the CITES-STR database (location: assets/js/strdb-config.js)
+  const DATA_URL = (window.STRDB_DATA_URL || 'data/').replace(/\/?$/, '/');
+  const tbody = document.getElementById('generaRows');
+  const count = document.getElementById('resultCount');
+  const fields = {
+    genus: document.getElementById('genusSearch'),
+    family: document.getElementById('familySearch'),
+    order: document.getElementById('orderSearch')
+  };
+  let genera = [];
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const num = v => Number(v || 0).toLocaleString('en');
+  const citesUrl = g => 'https://checklist.cites.org/#/en/search/output_layout=alphabetical&level_of_listing=0&show_synonyms=1&show_author=1&show_english=1&show_spanish=1&show_french=1&scientific_name=' + encodeURIComponent(g) + '&page=1&per_page=20';
+  function render() {
+    const q = k => fields[k].value.trim().toLowerCase();
+    const filtered = genera.filter(g =>
+      // genus field also finds species names (e.g. "Equus zebra")
+      [g.genus, ...(g.species || [])].join(' ').toLowerCase().includes(q('genus')) &&
+      (g.family || '').toLowerCase().includes(q('family')) &&
+      (g.order || '').toLowerCase().includes(q('order'))
+    );
+    count.textContent = `${filtered.length} of ${genera.length} genera`;
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td class="empty" colspan="8">No genera match your search.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = filtered.map(g => `<tr>
+      <td class="genera-name"><a href="Database.html#genus=${encodeURIComponent(g.genus)}" title="Show the STR markers of ${esc(g.genus)}">${esc(g.genus)}</a></td>
+      <td>${esc(g.class || '—')}</td><td>${esc(g.order || '—')}</td><td>${esc(g.family || '—')}</td>
+      <td class="count">${num(g.nAuto)}</td>
+      <td class="count">${num(g.nSex)}</td>
+      <td class="count">${num(g.nGenomes)}</td>
+      <td>${esc((g.cites || []).join(', ') || '—')} · <a class="cites-link" href="${esc(citesUrl(g.genus))}" target="_blank" rel="noopener">CITES Checklist ↗</a></td>
+    </tr>`).join('');
+  }
+  try {
+    const response = await fetch(DATA_URL + 'index.json', { cache: 'no-cache' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const idx = await response.json();
+    genera = (idx.genera || []).slice().sort((a, b) => a.genus.localeCompare(b.genus));
+    Object.values(fields).forEach(input => input.addEventListener('input', render));
+    document.getElementById('clearFilters').addEventListener('click', () => {
+      Object.values(fields).forEach(input => input.value = '');
+      render();
+    });
+    render();
+  } catch (error) {
+    tbody.innerHTML = '<tr><td class="empty" colspan="8">The genus list could not be loaded. Please try again later.</td></tr>';
+    count.textContent = 'Data unavailable';
+    console.error('STR-WISE: could not load ' + DATA_URL + 'index.json', error);
+  }
+})();
+</script>
+</body>
+</html>

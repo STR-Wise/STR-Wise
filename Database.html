@@ -1,0 +1,159 @@
+<!DOCTYPE HTML>
+<!--
+	Spectral by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Database | STR-WISE</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Search the STR-WISE database of tetranucleotide STR markers and PCR primers for CITES-listed genera." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/strdb.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="landing is-preload database-page">
+
+		<!-- Page Wrapper -->
+			<div id="page-wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<h1 style="text-transform: none; color: #EFB13A;"><a href="index.html">STR-WISE</a></h1>
+						<nav id="nav">
+							<ul>
+								<li class="special" style="background-color: #EFB13A; color: #000000;">
+									<a href="#menu" class="menuToggle"><span>Menu</span></a>
+									<div id="menu" style="background-color: #EFB13A;">
+										<ul>
+											<li><a href="index.html">Home</a></li>
+											<li><a href="Usage.html">Usage</a></li>
+											<li><a href="Database.html" aria-current="page">Database</a></li>
+											<li><a href="BrowseGenera.html">Browse Genera</a></li>
+											<li><a href="Methods.html">Methods</a></li>
+											<li><a href="Team.html">Team</a></li>
+											<li><a href="Contact.html">Contact</a></li>
+										</ul>
+									</div>
+								</li>
+							</ul>
+						</nav>
+					</header>
+
+				<!-- Main -->
+					<article id="main">
+						<header>
+							<h2 style="color: #EFB13A;">Database</h2>
+						</header>
+						<section class="wrapper style5">
+							<div class="inner">
+
+								<h3 class="db-section-title">Data Availability</h3>
+								<p class="db-intro">Search for a genus to view its candidate STR markers, apply quality filters and download the
+									filtered markers (CSV/TSV) and primers (FASTA). All genera analysed so far are listed under
+									<a href="BrowseGenera.html" style="color: #EFB13A;">Browse Genera</a>.</p>
+
+								<!-- STR database. IDs inside #strdb are used by assets/js/strdb.js – please do not rename them. -->
+								<div id="strdb">
+									<section id="view-search">
+										<div class="hero">
+											<h1>Search the database</h1>
+											<p class="lede">Genus, family, order or species – e.g. Equus, Psittacidae, Hippocampus kuda.</p>
+										</div>
+										<div class="search-box" role="combobox" aria-expanded="false" aria-owns="suggest" aria-haspopup="listbox">
+											<svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+											<input id="genus-input" type="search" autocomplete="off" spellcheck="false"
+												placeholder="Search genus, family, order or species …"
+												aria-label="Search genus" aria-autocomplete="list" aria-controls="suggest" />
+											<ul id="suggest" class="suggest" role="listbox" hidden></ul>
+										</div>
+										<p class="hint" id="db-stats">Loading database …</p>
+
+										<div id="genus-view" hidden>
+											<div class="genus-card" id="genus-card"></div>
+											<div class="layout">
+												<aside class="filters" id="filters" aria-label="Filters">
+													<div class="filters-head">
+														<h2>Filters</h2>
+														<button class="link" id="reset-filters" type="button">Reset</button>
+													</div>
+													<div id="filter-body"></div>
+												</aside>
+												<section class="results" aria-label="Markers">
+													<div class="results-bar">
+														<button class="btn ghost only-mobile" id="toggle-filters" type="button" aria-controls="filters" aria-expanded="false">Filters</button>
+														<p id="count" class="count" aria-live="polite"></p>
+														<div class="bar-actions">
+															<details class="menu">
+																<summary class="btn ghost">Columns</summary>
+																<div class="menu-pop" id="col-menu"></div>
+															</details>
+															<details class="menu">
+																<summary class="btn">Download</summary>
+																<div class="menu-pop">
+																	<button type="button" id="dl-csv">Filtered markers (CSV)</button>
+																	<button type="button" id="dl-tsv">Filtered markers (TSV, Excel)</button>
+																	<button type="button" id="dl-fasta">Primers (FASTA)</button>
+																</div>
+															</details>
+														</div>
+													</div>
+													<div class="table-wrap">
+														<table id="marker-table"><thead></thead><tbody></tbody></table>
+													</div>
+													<div class="pager" id="pager"></div>
+												</section>
+											</div>
+										</div>
+									</section>
+
+									<!-- Marker details -->
+									<div class="drawer" id="drawer" hidden>
+										<div class="drawer-backdrop" data-close></div>
+										<aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+											<button class="drawer-close" type="button" data-close aria-label="Close">×</button>
+											<div id="drawer-body"></div>
+										</aside>
+									</div>
+								</div>
+
+								<hr />
+
+								<h3 class="db-section-title">Can't find your genus in our database?</h3>
+								<p class="db-intro">We also analyse genomes of non-CITES-listed genera upon request. Contact us to suggest a genus or
+									genome for inclusion in our STR analysis pipeline!</p>
+								<p class="db-contact"><a href="Contact.html" class="button primary" style="background-color: #EFB13A; color: #2B343D !important;">Contact STR-WISE</a></p>
+								<p class="db-intro" style="font-size: .85em; opacity: .8;">All markers are in-silico predictions from public NCBI genome assemblies and must be validated in the laboratory before forensic use.
+									Database: <span id="footer-meta">–</span></p>
+
+							</div>
+						</section>
+					</article>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<ul class="icons">
+							<li><a href="Contact.html" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+						</ul>
+						<ul class="copyright">
+							<li>&copy; Annika Mozer - STR-WISE</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+						</ul>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+			<script src="assets/js/strdb-config.js"></script>
+			<script src="assets/js/strdb.js"></script>
+
+	</body>
+</html>
